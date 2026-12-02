@@ -1,0 +1,42 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Cordova & Build APK
+        run: |
+          npm install -g cordova
+          npm install
+          cordova platform add android || true
+          cordova plugin add cordova-plugin-unityads || true
+          cordova build android
+
+      - name: Upload APK File
+        uses: actions/upload-artifact@v4
+        with:
+          name: Universal-Combo-APK
+          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
