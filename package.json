@@ -1,0 +1,19 @@
+{
+  "name": "universal-combo",
+  "displayName": "Universal Combo",
+  "version": "1.0.0",
+  "description": "Universal Combo Mobile Parts Compatibility App",
+  "main": "index.js",
+  "dependencies": {
+    "cordova-android": "^13.0.0",
+    "cordova-plugin-unityads": "^1.0.4"
+  },
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-unityads": {}
+    },
+    "platforms": [
+      "android"
+    ]
+  }
+}
